@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.library) apply false
@@ -9,7 +11,7 @@ plugins {
     alias(libs.plugins.detekt) apply false
 }
 
-val masterConfig = java.util.Properties().apply {
+val masterConfig = Properties().apply {
     rootProject.file("app-config.properties").inputStream().use { load(it) }
 }
 tasks.register("validateAppConfig") {

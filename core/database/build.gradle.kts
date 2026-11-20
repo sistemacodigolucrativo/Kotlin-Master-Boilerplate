@@ -27,3 +27,6 @@ dependencies {
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)
 }
+
+// Versioned Room schema is exported for review during database evolution.
+ksp { arg("room.schemaLocation", file("schemas").absolutePath) }
