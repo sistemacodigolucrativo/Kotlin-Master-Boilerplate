@@ -1,0 +1,32 @@
+name: Formatacao Kotlin (temporaria)
+on:
+  push:
+    branches: [implementation/kotlin-master-structure]
+    paths: ['.github/workflows/format-once.yml']
+permissions:
+  contents: write
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Padronizar arquivos Kotlin por ktlint
+        run: ./gradlew --no-daemon ktlintFormat
+      - name: Publicar formatacao na branch de desenvolvimento
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -u
+          if ! git diff --staged --quiet; then
+            git commit -m 'style: normalizar Kotlin e Kotlin DSL'
+            git push origin HEAD:implementation/kotlin-master-structure
+          fi
