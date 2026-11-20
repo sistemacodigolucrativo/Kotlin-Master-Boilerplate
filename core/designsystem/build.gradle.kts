@@ -30,3 +30,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
+
+detekt {
+    config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+}

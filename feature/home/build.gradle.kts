@@ -41,3 +41,7 @@ dependencies {
     androidTestImplementation(libs.androidx.test.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
+
+detekt {
+    config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+}

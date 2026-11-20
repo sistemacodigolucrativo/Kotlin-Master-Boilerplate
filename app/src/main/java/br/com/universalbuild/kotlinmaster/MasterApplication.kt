@@ -31,8 +31,11 @@ class MasterApplication : Application() {
                     }
                     single {
                         Room.databaseBuilder(androidContext(), MasterDatabase::class.java, "master.db")
-                            .addMigrations(*DatabaseMigrations.ALL)
-                            .build()
+                            .apply {
+                                DatabaseMigrations.ALL.forEach { migration ->
+                                    addMigrations(migration)
+                                }
+                            }.build()
                     }
                 }
             )

@@ -30,3 +30,7 @@ dependencies {
 
 // Versioned Room schema is exported for review during database evolution.
 ksp { arg("room.schemaLocation", file("schemas").absolutePath) }
+
+detekt {
+    config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+}

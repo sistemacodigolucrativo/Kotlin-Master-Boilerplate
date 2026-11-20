@@ -26,3 +26,7 @@ dependencies {
     api(libs.okhttp)
     implementation(libs.okhttp.logging)
 }
+
+detekt {
+    config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+}

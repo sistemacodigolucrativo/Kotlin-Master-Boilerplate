@@ -111,3 +111,7 @@ dependencies {
     androidTestImplementation(libs.androidx.test.espresso)
 }
 tasks.named("preBuild").configure { dependsOn(rootProject.tasks.named("validateAppConfig")) }
+
+detekt {
+    config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+}

@@ -5,11 +5,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import br.com.universalbuild.feature.home.ui.HomeRoute
-import kotlinx.serialization.Serializable
-
-@Serializable
-data object HomeDestination
-
 @Composable
 fun MasterNavigation(isExpanded: Boolean) {
     val navController = rememberNavController()

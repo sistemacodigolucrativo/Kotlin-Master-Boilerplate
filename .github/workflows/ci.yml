@@ -35,7 +35,7 @@ jobs:
           ./gradlew --version
           ./gradlew validateAppConfig
       - name: ktlint e detekt (gate)
-        run: ./gradlew --no-daemon ktlintCheck detekt --stacktrace
+        run: ./gradlew --no-daemon ktlintCheck detekt --continue --stacktrace
       - name: Compilar e testar app e feature
         run: |
           ./gradlew --no-daemon :app:assembleDevDebug :app:assembleProdRelease :app:bundleProdRelease :feature:home:testDebugUnitTest :feature:home:assembleDebugAndroidTest :app:lintDevDebug --stacktrace

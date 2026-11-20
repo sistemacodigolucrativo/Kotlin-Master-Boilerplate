@@ -24,3 +24,7 @@ kotlin { jvmToolchain(17) }
 dependencies {
     implementation(libs.kotlinx.coroutines.android)
 }
+
+detekt {
+    config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+}
