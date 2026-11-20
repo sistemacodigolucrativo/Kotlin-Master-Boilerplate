@@ -2,7 +2,7 @@ name: Formatacao Kotlin (temporaria)
 on:
   push:
     branches: [implementation/kotlin-master-structure]
-    paths: ['.github/workflows/format-once.yml']
+    paths: ['.github/workflows/format-once.yml', '.editorconfig']
 permissions:
   contents: write
 jobs:
