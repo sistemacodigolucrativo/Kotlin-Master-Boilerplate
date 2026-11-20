@@ -19,20 +19,23 @@ class MasterApplication : Application() {
         if (BuildConfig.DEBUG) Timber.plant(Timber.DebugTree())
         startKoin {
             androidContext(this@MasterApplication)
-            modules(homeModule, module {
-                single<OkHttpClient> { NetworkClientFactory.create(BuildConfig.DEBUG) }
-                single {
-                    Retrofit.Builder()
-                        .baseUrl(BuildConfig.BASE_API_URL)
-                        .client(get<OkHttpClient>())
-                        .build()
+            modules(
+                homeModule,
+                module {
+                    single<OkHttpClient> { NetworkClientFactory.create(BuildConfig.DEBUG) }
+                    single {
+                        Retrofit.Builder()
+                            .baseUrl(BuildConfig.BASE_API_URL)
+                            .client(get<OkHttpClient>())
+                            .build()
+                    }
+                    single {
+                        Room.databaseBuilder(androidContext(), MasterDatabase::class.java, "master.db")
+                            .addMigrations(*DatabaseMigrations.ALL)
+                            .build()
+                    }
                 }
-                single {
-                    Room.databaseBuilder(androidContext(), MasterDatabase::class.java, "master.db")
-                        .addMigrations(*DatabaseMigrations.ALL)
-                        .build()
-                }
-            })
+            )
         }
     }
 }

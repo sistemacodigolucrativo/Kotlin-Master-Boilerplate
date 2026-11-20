@@ -9,12 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 @Composable
-fun MasterTheme(
-    brandColorHex: String,
-    dynamicColor: Boolean = false,
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    content: @Composable () -> Unit
-) {
+fun MasterTheme(brandColorHex: String, dynamicColor: Boolean = false, darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val context = LocalContext.current
     val palette = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->

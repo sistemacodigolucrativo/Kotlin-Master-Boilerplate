@@ -13,8 +13,10 @@ val config = Properties().apply {
     rootProject.file("app-config.properties").inputStream().use { load(it) }
 }
 val signingValues = listOf(
-    "ANDROID_KEYSTORE_PATH", "ANDROID_KEYSTORE_PASSWORD",
-    "ANDROID_KEY_ALIAS", "ANDROID_KEY_PASSWORD"
+    "ANDROID_KEYSTORE_PATH",
+    "ANDROID_KEYSTORE_PASSWORD",
+    "ANDROID_KEY_ALIAS",
+    "ANDROID_KEY_PASSWORD"
 ).associateWith { System.getenv(it) }
 val canSign = signingValues.values.all { !it.isNullOrBlank() }
 
@@ -67,7 +69,10 @@ android {
         }
         getByName("debug") { isDebuggable = true }
     }
-    buildFeatures { compose = true; buildConfig = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
