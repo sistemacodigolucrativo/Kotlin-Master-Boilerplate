@@ -34,11 +34,11 @@ jobs:
           test "$(git hash-object gradle/wrapper/gradle-wrapper.jar)" = '9bbc975c742b298b441bfb90dbc124400a3751b9'
           ./gradlew --version
           ./gradlew validateAppConfig
+      - name: ktlint e detekt (gate)
+        run: ./gradlew --no-daemon ktlintCheck detekt --stacktrace
       - name: Compilar e testar app e feature
         run: |
           ./gradlew --no-daemon :app:assembleDevDebug :app:assembleProdRelease :app:bundleProdRelease :feature:home:testDebugUnitTest :feature:home:assembleDebugAndroidTest :app:lintDevDebug --stacktrace
-      - name: ktlint e detekt (gate)
-        run: ./gradlew --no-daemon ktlintCheck detekt --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: kotlin-master-dev-debug-apk
