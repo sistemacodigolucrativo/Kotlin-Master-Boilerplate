@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.testTag
 import br.com.universalbuild.core.designsystem.theme.MasterDimens
+import br.com.universalbuild.feature.home.R
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
