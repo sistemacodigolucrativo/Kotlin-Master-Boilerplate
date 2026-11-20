@@ -36,7 +36,7 @@ jobs:
           ./gradlew validateAppConfig
       - name: Compilar e testar app e feature
         run: |
-          ./gradlew --no-daemon :app:assembleDevDebug :app:bundleProdRelease :feature:home:testDebugUnitTest :app:lintDevDebug --stacktrace
+          ./gradlew --no-daemon :app:assembleDevDebug :app:assembleProdRelease :app:bundleProdRelease :feature:home:testDebugUnitTest :feature:home:assembleDebugAndroidTest :app:lintDevDebug --stacktrace
       - name: ktlint e detekt (gate)
         run: ./gradlew --no-daemon ktlintCheck detekt --stacktrace
       - uses: actions/upload-artifact@v4
