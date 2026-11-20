@@ -87,11 +87,23 @@ A chave é decodificada em arquivo temporário no runner; não é commitada. É 
 
 ## Integração com o console Universal Build
 
-A raiz deste repositório contém `gradlew`, `settings.gradle.kts`, `app/` e os módulos Android. No console, selecione a raiz (`.`) e módulo `app`, Java 17. Para múltiplos flavors, use as tasks apropriadas ou o workflow nativo do repositório; não suponha que um workflow externo assine automaticamente sem secrets.
+A integração de build é fornecida por dois workflows instalados neste repositório: `.github/workflows/universal-build.yml` (despachado pelo console) e `.github/workflows/universal-sign.yml` (assinatura posterior de AAB). O terceiro workflow, `universal-build-integration.yml`, executa um smoke usando o mesmo motor externo para prevenir regressões.
+
+1. Abra [Universal Build Console](https://sistemacodigolucrativo.github.io/Universal-Build/) e conecte sua conta GitHub com um PAT de escopo restrito e acesso ao repositório. Não compartilhe o PAT.
+2. Selecione `Kotlin-Master-Boilerplate` na lista de projetos Android. O console reconhece `settings.gradle.kts`, `app/build.gradle.kts` e `app/src/main/AndroidManifest.xml`.
+3. Selecione `Automático` no campo **Variante Android**, diretório `.`, módulo `app` e Java `17`.
+4. Para APK de teste use **APK (debug)** → `assembleDevDebug`. Para AAB sem assinatura, use **AAB unsigned** → `bundleProdRelease`. O modo combinado compila ambos e coleta os arquivos da variante correta.
+5. Abra o histórico no console para encontrar o run, os logs e os artefatos. O workflow de integração executa também um smoke cross-repo independente da interface, sem PAT no workflow.
+6. Para assinar AAB: cadastre os quatro `ANDROID_KEYSTORE_*` secrets no repositório derivado e use o fluxo de assinatura. Sem secrets, a base **não** gera AAB pronto para publicação.
+
+O motor Universal Build mantém compatibilidade com projetos Android sem flavors. A escolha explícita `dev/staging/prod` permite gerar uma única variante quando necessário.
+
+**Validação:** a compilação local do Kotlin Master pelo seu próprio GitHub Actions foi aprovada. O workflow `universal-build-integration.yml` é o gate para provar que o motor externo consegue produzir ambos os artefatos. Um teste de clique autenticado na interface GitHub Pages requer a sessão GitHub do proprietário; não é substituído pelo smoke.
 
 ## Documentação
 
 - [Arquitetura](docs/ARQUITETURA.md)
+- [Integração operacional com Universal Build](docs/INTEGRACAO-UNIVERSAL-BUILD.md)
 - [Matriz de compatibilidade e limitações](docs/COMPATIBILIDADE-E-TESTES.md)
 - [Changelog](CHANGELOG.md)
 - [Licença Apache-2.0](LICENSE)
