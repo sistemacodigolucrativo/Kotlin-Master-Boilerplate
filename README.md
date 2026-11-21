@@ -71,7 +71,7 @@ Os comandos `assembleDebug`, `assembleRelease` e `bundleRelease` são agregadore
 - **Estado:** `StateFlow` e `UiState` imutáveis; estados de loading, vazio, offline e erro têm componentes com textos traduzidos.
 - **Compatibilidade:** `WindowSizeClass`, layout adaptativo, edge-to-edge, alvo de toque 48dp e telas responsivas.
 - **Segurança:** HTTPS obrigatório na configuração, cleartext bloqueado, backup desativado, R8 em release, sem permissão desnecessária ou logs de payload em produção.
-- **Monetização, analytics e crash reporting:** desligados e **não implementados** na base mínima; podem ser integrados depois como módulos opcionais, com consentimento antes da ativação.
+- **Monetização:** módulo nativo opcional `:core:ads` incluído nesta **PR de integração**; `config/universal-build-admob.json` começa em `mode=off`. Analytics e crash reporting continuam fora do escopo. AdMob exige UMP/consentimento e ativação consciente por aplicativo.
 - **Qualidade:** lint Android, testes de domínio e UI (instrumentados), ktlint e detekt. Dependabot para dependências e GitHub Actions.
 
 ## Assinatura segura
@@ -84,6 +84,14 @@ Cadastre **no projeto derivado**, preferencialmente em **Settings → Environmen
 - `ANDROID_KEY_PASSWORD`
 
 A chave é decodificada em arquivo temporário no runner; não é commitada. É obrigatório proteger a chave de upload real e fazer backup seguro fora do GitHub. O workflow de release não deve rodar em pull requests não confiáveis.
+
+## Configuração nativa AdMob via Universal Build
+
+A base integra um módulo `:core:ads` com banner de rodapé, carregadores de intersticial/recompensado e solicitação de consentimento UMP. **Nada é solicitado** com configuração padrão `off`. O arquivo `config/universal-build-admob.json` tem schema v1 e é editável pelo console Universal Build na **branch selecionada**. Em `dev/staging`, as unidades ativas usam os IDs oficiais de teste. Em `prod`, unidades reais são usadas apenas com `mode=live` e validação.
+
+Para testar: selecione o repositório derivado e a branch de desenvolvimento no console, salve as opções, gere um novo APK `devDebug` e teste no Android. A escolha de um formato no painel não inventa um ponto de exibição no app; intersticial e recompensado requerem UX apropriada e políticas de privacidade. Mudanças de config não atualizam o APK já instalado.
+
+[Documentação do módulo](docs/ADMOB-NATIVO.md) · [Fluxo do console](https://github.com/sistemacodigolucrativo/Universal-Build/blob/feat/console-admob-build-ux/docs/CONSOLE-UX-ADMOB-PROGRESSO.md).
 
 ## Integração com o console Universal Build
 
