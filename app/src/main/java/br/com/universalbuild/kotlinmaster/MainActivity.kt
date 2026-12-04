@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import br.com.universalbuild.core.ads.AdMobFooter
 import br.com.universalbuild.core.ads.AdMobRuntime
+import br.com.universalbuild.core.ads.RewardedWalletPanel
 import br.com.universalbuild.core.designsystem.theme.MasterTheme
 
 class MainActivity : ComponentActivity() {
@@ -46,6 +47,7 @@ class MainActivity : ComponentActivity() {
                     Box(modifier = Modifier.weight(1f)) {
                         MasterNavigation(isExpanded = widthClass >= WindowWidthSizeClass.Medium)
                     }
+                    RewardedWalletPanel(this@MainActivity)
                     val privacyRequired by AdMobRuntime.privacyOptionsRequired.collectAsState()
                     if (privacyRequired) {
                         TextButton(onClick = { AdMobRuntime.showPrivacyOptions(this@MainActivity) }) {
