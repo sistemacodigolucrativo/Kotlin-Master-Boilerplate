@@ -5,12 +5,18 @@
   "units": {
     "banner": "",
     "interstitial": "",
-    "rewarded": ""
+    "rewarded": "",
+    "appOpen": "",
+    "native": "",
+    "rewardedInterstitial": ""
   },
   "enabled": {
     "banner": false,
     "interstitial": false,
-    "rewarded": false
+    "rewarded": false,
+    "appOpen": false,
+    "native": false,
+    "rewardedInterstitial": false
   },
   "interstitialCooldownSeconds": 120
 }

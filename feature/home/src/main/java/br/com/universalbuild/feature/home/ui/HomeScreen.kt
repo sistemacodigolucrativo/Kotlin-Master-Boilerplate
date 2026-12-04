@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -24,13 +26,13 @@ import br.com.universalbuild.feature.home.R
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
-fun HomeRoute(isExpanded: Boolean, viewModel: HomeViewModel = koinViewModel()) {
+fun HomeRoute(isExpanded: Boolean, viewModel: HomeViewModel = koinViewModel(), nativeContent: @Composable () -> Unit = {}) {
     val state by viewModel.uiState.collectAsState()
-    HomeScreen(state = state, isExpanded = isExpanded, onIncrement = viewModel::increment)
+    HomeScreen(state = state, isExpanded = isExpanded, onIncrement = viewModel::increment, nativeContent = nativeContent)
 }
 
 @Composable
-fun HomeScreen(state: HomeUiState, isExpanded: Boolean, onIncrement: () -> Unit) {
+fun HomeScreen(state: HomeUiState, isExpanded: Boolean, onIncrement: () -> Unit, nativeContent: @Composable () -> Unit = {}) {
     Scaffold { padding ->
         Box(
             modifier = Modifier.fillMaxSize().padding(padding).padding(MasterDimens.spacingLarge),
@@ -52,24 +54,30 @@ fun HomeScreen(state: HomeUiState, isExpanded: Boolean, onIncrement: () -> Unit)
                     Text(stringResource(R.string.home_increment))
                 }
             }
-            if (isExpanded) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().sizeIn(maxWidth = MasterDimens.maxContentWidth),
-                    horizontalArrangement = Arrangement.spacedBy(MasterDimens.spacingLarge),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    label()
-                    action()
+            Column(
+                modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                if (isExpanded) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().sizeIn(maxWidth = MasterDimens.maxContentWidth),
+                        horizontalArrangement = Arrangement.spacedBy(MasterDimens.spacingLarge),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        label()
+                        action()
+                    }
+                } else {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(MasterDimens.spacingLarge),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        label()
+                        action()
+                    }
                 }
-            } else {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(MasterDimens.spacingLarge),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    label()
-                    action()
-                }
+                nativeContent()
             }
         }
     }
