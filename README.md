@@ -6,7 +6,7 @@ Projeto independente em **Kotlin + Jetpack Compose**, arquitetura **MVVM**, cama
 
 > **Este projeto NÃO é uma fábrica de templates visuais.** É um ponto de partida de código para aplicativos de diferentes finalidades. Cada aplicativo precisa implementar suas próprias funcionalidades em módulos `:feature:*`, usando a mesma infraestrutura compartilhada.
 
-**Estado atual (04/12/2026):** [mapa consolidado, progresso e últimas implementações](docs/PROGRESSO-IMPLEMENTACOES.md). Banner consolidado em main; Interstitial, Rewarded + Coins e App Open funcionais no QR Studio, em PRs empilhadas. A Base Kotlin é genérica, sem IDs de produção; o painel App Open depende de merge/deploy próprios.
+**Estado vigente (04/12/2026):** [progresso, evidências e pendências](docs/PROGRESSO-IMPLEMENTACOES.md). Seis formatos demonstrados no QR Studio, Rewarded +1 e Intersticial Premiado +5 Coins com persistência confirmada; 46/46 core idênticos, CI 8/8 aprovado antes da atualização documental. Banner consolidado; demais formatos em PRs empilhadas na branch `implementation/admob-rewarded-interstitial`. Base off, sem IDs comerciais. Sem merge ou publicação.
 
 ## Estrutura invariável
 
@@ -89,11 +89,11 @@ A chave é decodificada em arquivo temporário no runner; não é commitada. É 
 
 ## Configuração nativa AdMob via Universal Build
 
-A base integra um módulo `:core:ads` com banner de rodapé e UMP. Na branch App Open existem ainda Interstitial, Rewarded com carteira local e App Open por retorno quente, todos dependentes de ativação por app. **Nada é solicitado** com configuração padrão `off`. O arquivo `config/universal-build-admob.json` tem schema v1 e é editável pelo console Universal Build na **branch selecionada**. Em `dev/staging`, as unidades ativas usam os IDs oficiais de teste. Em `prod`, unidades reais são usadas apenas com `mode=live` e validação.
+A base integra `:core:ads`, UMP e os seis formatos na branch funcional atual: Banner, Interstitial, Rewarded (+1 Coin), App Open, Native Advanced e Rewarded Interstitial (+5 Coins), dependentes da ativação por app. O módulo compartilhado não impõe regras do produto. **Nada é solicitado** com configuração padrão `off`. O arquivo `config/universal-build-admob.json` tem schema v1 e é editável pelo console Universal Build na **branch selecionada**. Em `dev/staging`, as unidades ativas usam os IDs oficiais de teste. Em `prod`, unidades reais são usadas apenas com `mode=live` e validação.
 
 Para testar: selecione o repositório derivado e a branch de desenvolvimento no console, salve as opções, gere um APK `prodRelease` assinado para homologação física, com dispositivo de teste cadastrado no AdMob; use `devDebug` somente no CI/diagnóstico interno. A escolha de um formato no painel não inventa um ponto de exibição no app; intersticial e recompensado requerem UX apropriada e políticas de privacidade. Mudanças de config não atualizam o APK já instalado.
 
-[Documentação do módulo](docs/ADMOB-NATIVO.md) · [Fluxo do console](https://github.com/sistemacodigolucrativo/Universal-Build/blob/implementation/admob-app-open/docs/CONSOLE-UX-ADMOB-PROGRESSO.md).
+[Documentação do módulo](docs/ADMOB-NATIVO.md) · [Fluxo do console](https://github.com/sistemacodigolucrativo/Universal-Build/blob/implementation/admob-rewarded-interstitial/docs/CONSOLE-UX-ADMOB-PROGRESSO.md).
 
 ## Integração com o console Universal Build
 
