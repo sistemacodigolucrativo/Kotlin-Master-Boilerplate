@@ -1,5 +1,8 @@
 # Changelog
 
+## [Não lançado] — candidato de consolidação (04/12/2026)
+- AUD-001 a AUD-007: consentimento, invalidação por geração, fullscreen, cooldown persistido, renovação Native, isolamento Debug e safe drawing. IDs e +1/+5 preservados. PR #19 em draft, CI/regressão pendentes. [Progresso](docs/PROGRESSO-IMPLEMENTACOES.md).
+
 ## [Não lançado] — homologação funcional concluída (04/12/2026)
 
 - Seis formatos demonstrados no QR Studio; introdução do Intersticial Premiado capturada, +5 Coins e persistência confirmados pelo responsável. Rewarded comum +1 preservado.

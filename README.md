@@ -1,5 +1,7 @@
 # Kotlin Master Boilerplate 🚀
 
+**Branch candidata vigente:** `integration/admob-final`. [PR consolidada #19](https://github.com/sistemacodigolucrativo/Kotlin-Master-Boilerplate/pull/19), seis formatos e correções preventivas, 52/52 core sincronizados com QR. CI e homologação de regressão pendentes; main preservada. [Progresso](docs/PROGRESSO-IMPLEMENTACOES.md).
+
 **Base mestre estrutural para qualquer aplicativo Android Kotlin, sem copiar templates visuais ou acoplar regras de negócio.**
 
 Projeto independente em **Kotlin + Jetpack Compose**, arquitetura **MVVM**, camadas **ui / domain / data**, **Koin**, **Room**, **Retrofit/OkHttp**, **Version Catalog**, **Gradle Kotlin DSL** e **JDK 17**.
