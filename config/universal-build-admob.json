@@ -7,14 +7,16 @@
     "interstitial": "",
     "rewarded": "",
     "appOpen": "",
-    "native": ""
+    "native": "",
+    "rewardedInterstitial": ""
   },
   "enabled": {
     "banner": false,
     "interstitial": false,
     "rewarded": false,
     "appOpen": false,
-    "native": false
+    "native": false,
+    "rewardedInterstitial": false
   },
   "interstitialCooldownSeconds": 120
 }
