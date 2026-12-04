@@ -26,22 +26,13 @@ import br.com.universalbuild.feature.home.R
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
-fun HomeRoute(
-    isExpanded: Boolean,
-    viewModel: HomeViewModel = koinViewModel(),
-    nativeContent: @Composable () -> Unit = {}
-) {
+fun HomeRoute(isExpanded: Boolean, viewModel: HomeViewModel = koinViewModel(), nativeContent: @Composable () -> Unit = {}) {
     val state by viewModel.uiState.collectAsState()
     HomeScreen(state = state, isExpanded = isExpanded, onIncrement = viewModel::increment, nativeContent = nativeContent)
 }
 
 @Composable
-fun HomeScreen(
-    state: HomeUiState,
-    isExpanded: Boolean,
-    onIncrement: () -> Unit,
-    nativeContent: @Composable () -> Unit = {}
-) {
+fun HomeScreen(state: HomeUiState, isExpanded: Boolean, onIncrement: () -> Unit, nativeContent: @Composable () -> Unit = {}) {
     Scaffold { padding ->
         Box(
             modifier = Modifier.fillMaxSize().padding(padding).padding(MasterDimens.spacingLarge),
