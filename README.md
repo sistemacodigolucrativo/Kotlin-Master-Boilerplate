@@ -1,5 +1,7 @@
 # Kotlin Master Boilerplate 🚀
 
+**Estado vigente (04/12/2026):** `main` consolidada pela [PR #19](https://github.com/sistemacodigolucrativo/Kotlin-Master-Boilerplate/pull/19). Seis formatos, carteira +1/+5 e AUD-001 a AUD-007 integrados; Base off por padrão. CI candidato aprovado; regressão física e AAB final pendentes. [Progresso vigente](docs/PROGRESSO-IMPLEMENTACOES.md). Os snapshots anteriores abaixo são históricos.
+
 **Branch candidata vigente:** `integration/admob-final`. [PR consolidada #19](https://github.com/sistemacodigolucrativo/Kotlin-Master-Boilerplate/pull/19), seis formatos e correções preventivas, 52/52 core sincronizados com QR. CI e homologação de regressão pendentes; main preservada. [Progresso](docs/PROGRESSO-IMPLEMENTACOES.md).
 
 **Base mestre estrutural para qualquer aplicativo Android Kotlin, sem copiar templates visuais ou acoplar regras de negócio.**
