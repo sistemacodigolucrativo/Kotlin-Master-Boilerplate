@@ -1,5 +1,7 @@
 # AdMob nativo integrado ao Universal Build
 
+> **Estado em 04/12/2026:** [progresso e rastreabilidade atualizados](PROGRESSO-IMPLEMENTACOES.md). Quatro formatos demonstrados no QR Studio; somente banner consolidado na main. A Base mantém modo off. A homologação física usa PROD assinado; CI Debug não substitui esse APK. App Open aprovado pelo responsável após instrução de retorno quente. Os demais registros datados abaixo preservam o histórico.
+
 O painel salva config/universal-build-admob.json em cada projeto Android. O Gradle valida e converte as opções em BuildConfig e recursos Android.
 
 ## Modos
@@ -94,7 +96,7 @@ Não considerar itens pendentes como aprovados. Revalidar as políticas oficiais
 - Cada callback de recompensa de anúncio Rewarded voluntariamente aceito credita exatamente 1 Coin interno. Banner, Interstitial comum, cliques, falhas e simples fechamento não geram saldo. O SDK é a fonte do evento e um guard de sessão evita callbacks duplicados.
 - Carteira local por instalação, persistida em SharedPreferences privadas, sem dinheiro, transferência, saque, sincronização entre aplicativos ou conta remota. O saldo não é seguro contra aparelho adulterado; exclusão dos dados/desinstalação pode apagar o saldo. Validação SSV e backend idempotente ficam obrigatórios antes de usar saldo para benefícios sensíveis ou sincronizados.
 - API de débito `trySpend(cost)` preparada: saldo insuficiente ou falha de persistência não altera o saldo; não há cobrança ou limite de geração de QR Codes nesta etapa. Exemplo futuro: 10 Coins por 10 gerações adicionais; política de franquia e resgate a definir.
-- O painel anuncia explicitamente +1 Coin, não abre publicidade automaticamente e não bloqueia as funções atuais. Nenhum ID de produção foi inventado: QR Studio aguarda unidade Rewarded real, configurada com quantidade 1 e item Coin. Homologar primeiro com IDs oficiais de teste e preservar a configuração live existente até o fornecimento do novo ID.
+- O painel anuncia explicitamente +1 Coin, não abre publicidade automaticamente e não bloqueia as funções atuais. Nenhum ID de produção foi inventado: QR Studio recebeu sua unidade Rewarded real (final 5053156639), com quantidade 1 e item Coin. A Base não contém IDs comerciais. Homologar em aparelho de teste; ver registro de progresso.
 - A proteção de tela cheia impede intersticial e rewarded simultâneos; o restante do backlog Revisar depois permanece pendente. O novo formato exige CI, validação física, teste de recusa/fechamento prematuro, persistência, ausência de anúncio, duplicidade e regressão dos formatos existentes antes de merge.
 - Referências: https://support.google.com/admob/answer/7313578 e https://developers.google.com/admob/android/next-gen/rewarded/single-load .
 
@@ -109,3 +111,7 @@ O formato opcional `appOpen` estende o contrato JSON v1; a ausência da chave ma
 Exibir somente em retorno quente à Activity principal, após no mínimo 60 s em segundo plano, com anúncio pré-carregado, consentimento válido e sem outro anúncio em tela cheia ou formulário de privacidade. Não exibir na primeira abertura a frio ou aguardar inventário. Intervalo entre tentativas App Open: 300 s; separação de 30 s após outros anúncios de tela cheia; parâmetros internos, não requisitos oficiais. Retorno após clique em banner, rotação e saída do app excluídos. Ocultar o banner durante a transição e App Open, sem destruí-lo, restaurando-o após o intervalo. Cache de 55 min, inferior ao máximo de 4 h. Sem inventário, abrir normalmente e pré-carregar para próxima oportunidade. Limites ainda locais ao processo. Revisar compartilhamentos, outras Activities, bloqueio de tela, consentimento atualizado e apps Families (formato proibido) antes de distribuição. Homologar em dispositivo de teste. Fontes: https://developers.google.com/admob/android/next-gen/app-open/single-load e https://support.google.com/admob/answer/9341964 .
 
 No QR Studio, evidência anterior: saldo de 3 Coins, contraste corrigido e banner visível em captura. Fechamento antecipado de Rewarded, frequência física do Interstitial, backlog de conformidade e merge ainda pendentes.
+
+## Estado após homologação App Open — 04/12/2026
+
+CI funcional aprovado nos três repos (8/8). APK prodRelease [47304499101](https://github.com/sistemacodigolucrativo/QR-Studio/actions/runs/47304499101), artifact 15826355794, concluído; responsável confirmou funcionamento após procedimento de retorno quente. Frequência, fechamento antecipado, casos de ciclo de vida e conformidade continuam em revisão. O texto de política de privacidade deve refletir os formatos efetivos e Coins locais. Consultar [matriz atual](PROGRESSO-IMPLEMENTACOES.md) antes de qualquer merge.

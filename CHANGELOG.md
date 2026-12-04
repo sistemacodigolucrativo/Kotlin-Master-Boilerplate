@@ -1,5 +1,13 @@
 # Changelog
 
+## [Não lançado] — 04/12/2026
+- Banner: recuperação UMP, inicialização única, rodapé adaptativo, navegação e contraste; consolidado em main.
+- Interstitial: transições naturais, três ações elegíveis, cooldown 120s, cache e testes.
+- Rewarded: opt-in, 1 Coin por evento, carteira local persistente, débito futuro, proteção de duplicidade e contraste do saldo.
+- App Open: retorno quente 60s, intervalo 300s, cache, separação 30s, coordenação de tela cheia e banner; contrato v1 opcional.
+- CI e homologações QR Studio mapeados, padrão APK prodRelease assinado, backlog Revisar depois preservado. Três últimas etapas em PRs abertas; não é lançamento público.
+- [Evidências e estado completo](docs/PROGRESSO-IMPLEMENTACOES.md).
+
 ## [0.1.0] — 2026-11-20
 - Estrutura Kotlin + Jetpack Compose independente e modular.
 - MVVM, Koin, Room, Retrofit/OkHttp, temas semânticos e navegação tipada.

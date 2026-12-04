@@ -6,6 +6,8 @@ Projeto independente em **Kotlin + Jetpack Compose**, arquitetura **MVVM**, cama
 
 > **Este projeto NÃO é uma fábrica de templates visuais.** É um ponto de partida de código para aplicativos de diferentes finalidades. Cada aplicativo precisa implementar suas próprias funcionalidades em módulos `:feature:*`, usando a mesma infraestrutura compartilhada.
 
+**Estado atual (04/12/2026):** [mapa consolidado, progresso e últimas implementações](docs/PROGRESSO-IMPLEMENTACOES.md). Banner consolidado em main; Interstitial, Rewarded + Coins e App Open funcionais no QR Studio, em PRs empilhadas. A Base Kotlin é genérica, sem IDs de produção; o painel App Open depende de merge/deploy próprios.
+
 ## Estrutura invariável
 
 ```text
@@ -71,7 +73,7 @@ Os comandos `assembleDebug`, `assembleRelease` e `bundleRelease` são agregadore
 - **Estado:** `StateFlow` e `UiState` imutáveis; estados de loading, vazio, offline e erro têm componentes com textos traduzidos.
 - **Compatibilidade:** `WindowSizeClass`, layout adaptativo, edge-to-edge, alvo de toque 48dp e telas responsivas.
 - **Segurança:** HTTPS obrigatório na configuração, cleartext bloqueado, backup desativado, R8 em release, sem permissão desnecessária ou logs de payload em produção.
-- **Monetização:** módulo nativo opcional `:core:ads` incluído nesta **PR de integração**; `config/universal-build-admob.json` começa em `mode=off`. Analytics e crash reporting continuam fora do escopo. AdMob exige UMP/consentimento e ativação consciente por aplicativo.
+- **Monetização:** módulo nativo opcional `:core:ads` integrado à Base Mestre, com expansões em PRs isoladas; `config/universal-build-admob.json` começa em `mode=off`. Analytics e crash reporting continuam fora do escopo. AdMob exige UMP/consentimento e ativação consciente por aplicativo.
 - **Qualidade:** lint Android, testes de domínio e UI (instrumentados), ktlint e detekt. Dependabot para dependências e GitHub Actions.
 
 ## Assinatura segura
@@ -87,11 +89,11 @@ A chave é decodificada em arquivo temporário no runner; não é commitada. É 
 
 ## Configuração nativa AdMob via Universal Build
 
-A base integra um módulo `:core:ads` com banner de rodapé, carregadores de intersticial/recompensado e solicitação de consentimento UMP. **Nada é solicitado** com configuração padrão `off`. O arquivo `config/universal-build-admob.json` tem schema v1 e é editável pelo console Universal Build na **branch selecionada**. Em `dev/staging`, as unidades ativas usam os IDs oficiais de teste. Em `prod`, unidades reais são usadas apenas com `mode=live` e validação.
+A base integra um módulo `:core:ads` com banner de rodapé e UMP. Na branch App Open existem ainda Interstitial, Rewarded com carteira local e App Open por retorno quente, todos dependentes de ativação por app. **Nada é solicitado** com configuração padrão `off`. O arquivo `config/universal-build-admob.json` tem schema v1 e é editável pelo console Universal Build na **branch selecionada**. Em `dev/staging`, as unidades ativas usam os IDs oficiais de teste. Em `prod`, unidades reais são usadas apenas com `mode=live` e validação.
 
-Para testar: selecione o repositório derivado e a branch de desenvolvimento no console, salve as opções, gere um novo APK `devDebug` e teste no Android. A escolha de um formato no painel não inventa um ponto de exibição no app; intersticial e recompensado requerem UX apropriada e políticas de privacidade. Mudanças de config não atualizam o APK já instalado.
+Para testar: selecione o repositório derivado e a branch de desenvolvimento no console, salve as opções, gere um APK `prodRelease` assinado para homologação física, com dispositivo de teste cadastrado no AdMob; use `devDebug` somente no CI/diagnóstico interno. A escolha de um formato no painel não inventa um ponto de exibição no app; intersticial e recompensado requerem UX apropriada e políticas de privacidade. Mudanças de config não atualizam o APK já instalado.
 
-[Documentação do módulo](docs/ADMOB-NATIVO.md) · [Fluxo do console](https://github.com/sistemacodigolucrativo/Universal-Build/blob/feat/console-admob-build-ux/docs/CONSOLE-UX-ADMOB-PROGRESSO.md).
+[Documentação do módulo](docs/ADMOB-NATIVO.md) · [Fluxo do console](https://github.com/sistemacodigolucrativo/Universal-Build/blob/implementation/admob-app-open/docs/CONSOLE-UX-ADMOB-PROGRESSO.md).
 
 ## Integração com o console Universal Build
 
