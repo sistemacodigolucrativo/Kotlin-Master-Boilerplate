@@ -1,5 +1,8 @@
 # Changelog
 
+## [Não lançado] — Native avançado (04/12/2026)
+- Novo slot NativeAdView/MediaView, tema e atribuição, consentimento e descarte, configuração opcional v1. Sem Coins. CI e homologação física pendentes. [Progresso](docs/PROGRESSO-IMPLEMENTACOES.md).
+
 ## [Não lançado] — 04/12/2026
 - Banner: recuperação UMP, inicialização única, rodapé adaptativo, navegação e contraste; consolidado em main.
 - Interstitial: transições naturais, três ações elegíveis, cooldown 120s, cache e testes.
