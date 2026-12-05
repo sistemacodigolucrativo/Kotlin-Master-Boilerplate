@@ -1,5 +1,7 @@
 # Kotlin Master Boilerplate 🚀
 
+**Entrada documental vigente — 05/12/2026:** [Knowledge Handoff mestre](https://github.com/sistemacodigolucrativo/Universal-Build/blob/main/docs/KNOWLEDGE-HANDOFF/00-LEIA-PRIMEIRO.md) · [Prompt autônomo de retomada](https://github.com/sistemacodigolucrativo/Universal-Build/blob/main/docs/KNOWLEDGE-HANDOFF/09-PROMPT-DE-RETOMADA.md) · [Inventário cronológico](https://github.com/sistemacodigolucrativo/Universal-Build/blob/main/docs/KNOWLEDGE-HANDOFF/10-INVENTARIO-DOCUMENTAL.md). A main dos três projetos está consolidada; CI pós-merge confirmado. Este README e demais manuais são fontes complementares; registros antigos de branches/PRs devem ser interpretados conforme o pacote mestre, que conserva suas versões originais. Homologação física das correções, AAB assinado final e publicação permanecem separadas.
+
 **Estado vigente (04/12/2026):** `main` consolidada pela [PR #19](https://github.com/sistemacodigolucrativo/Kotlin-Master-Boilerplate/pull/19). Seis formatos, carteira +1/+5 e AUD-001 a AUD-007 integrados; Base off por padrão. CI candidato aprovado; regressão física e AAB final pendentes. [Progresso vigente](docs/PROGRESSO-IMPLEMENTACOES.md). Os snapshots anteriores abaixo são históricos.
 
 **Branch candidata vigente:** `integration/admob-final`. [PR consolidada #19](https://github.com/sistemacodigolucrativo/Kotlin-Master-Boilerplate/pull/19), seis formatos e correções preventivas, 52/52 core sincronizados com QR. CI e homologação de regressão pendentes; main preservada. [Progresso](docs/PROGRESSO-IMPLEMENTACOES.md).
